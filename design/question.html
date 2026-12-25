@@ -1,0 +1,49 @@
+<!doctype html>
+<html lang="ckb" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>پرسیار - EKR</title>
+<link href="https://fonts.googleapis.com/css2?family=Vazirmatn:wght@400;700;900&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<header><a class="logo en" href="home.html">EKR</a><a href="#">چوونەژوورەوە</a></header>
+<main style="max-width:600px">
+  <div class="top"><span>پرسیاری ٣ لە ١٠</span><strong>٢٠ خاڵ</strong></div>
+  <progress value="3" max="10"></progress>
+  <h2>ئەم ڕستەیە بە کوردی واتای چییە؟</h2>
+  <div class="sheet"><p class="sentence en">She is reading a book.</p></div>
+  <div class="opts">
+    <button class="opt">ئەو کتێبێک دەنووسێت.</button>
+    <button class="opt" data-ok>ئەو کتێبێک دەخوێنێتەوە.</button>
+    <button class="opt">ئەو کتێبێک دەکڕێت.</button>
+    <button class="opt">ئەو کتێبێکی هەیە.</button>
+  </div>
+  <button class="btn" id="check" disabled>وەڵامەکەم بپشکنە</button>
+  <div class="result" id="result" role="status" hidden></div>
+</main>
+<script>
+const opts = document.querySelectorAll('.opt');
+const check = document.getElementById('check');
+const result = document.getElementById('result');
+let chosen = null;
+opts.forEach(o => o.onclick = () => {
+  chosen = o;
+  opts.forEach(x => x.setAttribute('aria-pressed', x === o));
+  check.disabled = false;
+});
+check.onclick = () => {
+  const right = chosen.hasAttribute('data-ok');
+  opts.forEach(x => {
+    x.disabled = true;
+    if (x.hasAttribute('data-ok')) x.classList.add('ok');
+  });
+  if (!right) { chosen.classList.add('bad'); result.classList.add('bad'); }
+  result.textContent = (right ? 'ڕاستە! ' : 'هەڵەیە. ') + '«is reading» واتە ئێستا دەخوێنێتەوە.';
+  result.hidden = false;
+  check.hidden = true;
+};
+</script>
+</body>
+</html>
